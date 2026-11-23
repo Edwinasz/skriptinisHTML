@@ -1,0 +1,96 @@
+/*--------------------------------------------------------------
+# Custom stiliai (perrašo main.css)
+--------------------------------------------------------------*/
+
+/* a. Nauji šriftai: Outfit (antraštės, meniu) + Inter (tekstas) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --default-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --heading-font: "Outfit", sans-serif;
+  --nav-font: "Outfit", sans-serif;
+}
+
+/* b. Antraštės h1–h6 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 2.75rem; font-weight: 800; }
+h2 { font-size: 2.125rem; font-weight: 700; }
+h3 { font-size: 1.5rem; font-weight: 600; }
+h4 { font-size: 1.25rem; font-weight: 600; }
+
+/* h5 ir h6 – mažos, žalios „etiketės“ */
+h5,
+h6 {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-color);
+}
+
+h5 { font-size: 1rem; }
+h6 { font-size: 0.875rem; }
+
+/* Pagrindinė antraštė (hero) */
+.hero h2 {
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 40px;
+  }
+}
+
+/* Sekcijų pavadinimai: žalia maža antraštė + didelis pavadinimas */
+.section-title h2 {
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--accent-color);
+}
+
+.section-title div {
+  font-size: 34px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* Kortelių / blokų antraštės */
+.services .service-item h3,
+.resume .resume-item h4,
+.interests .features-item h3 {
+  font-weight: 600;
+}
+
+/* c. Pastraipos */
+p {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--default-color), transparent 18%);
+  margin-bottom: 1.25rem;
+}
+
+/* Hero paantraštė – lengvesnė ir šviesesnė */
+.hero p {
+  font-weight: 300;
+  color: var(--default-color);
+}
+
+/* Kursyvinės įžanginės pastraipos – didesnės */
+p.fst-italic {
+  font-size: 1.15rem;
+}
