@@ -1,8 +1,4 @@
-/*--------------------------------------------------------------
-# Custom stiliai (perrašo main.css)
---------------------------------------------------------------*/
-
-/* a. Nauji šriftai: Outfit (antraštės, meniu) + Inter (tekstas) */
+/* ŠRIFTAI – Inter tekstui, Outfit antraštėms */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap");
 
 :root {
@@ -11,7 +7,7 @@
   --nav-font: "Outfit", sans-serif;
 }
 
-/* b. Antraštės h1–h6 */
+/* ANTRAŠTĖS – dydžiai, storiai, spalvos */
 h1,
 h2,
 h3,
@@ -29,7 +25,6 @@ h2 { font-size: 2.125rem; font-weight: 700; }
 h3 { font-size: 1.5rem; font-weight: 600; }
 h4 { font-size: 1.25rem; font-weight: 600; }
 
-/* h5 ir h6 – mažos, žalios „etiketės“ */
 h5,
 h6 {
   font-weight: 500;
@@ -41,7 +36,6 @@ h6 {
 h5 { font-size: 1rem; }
 h6 { font-size: 0.875rem; }
 
-/* Pagrindinė antraštė (hero) */
 .hero h2 {
   font-size: 72px;
   font-weight: 800;
@@ -54,7 +48,6 @@ h6 { font-size: 0.875rem; }
   }
 }
 
-/* Sekcijų pavadinimai: žalia maža antraštė + didelis pavadinimas */
 .section-title h2 {
   font-weight: 600;
   letter-spacing: 3px;
@@ -68,14 +61,13 @@ h6 { font-size: 0.875rem; }
   letter-spacing: -0.01em;
 }
 
-/* Kortelių / blokų antraštės */
 .services .service-item h3,
 .resume .resume-item h4,
 .interests .features-item h3 {
   font-weight: 600;
 }
 
-/* c. Pastraipos */
+/* PASTRAIPOS – dydis, tarpai tarp eilučių, spalva */
 p {
   font-size: 1.0625rem;
   font-weight: 400;
@@ -84,13 +76,372 @@ p {
   margin-bottom: 1.25rem;
 }
 
-/* Hero paantraštė – lengvesnė ir šviesesnė */
 .hero p {
   font-weight: 300;
   color: var(--default-color);
 }
 
-/* Kursyvinės įžanginės pastraipos – didesnės */
 p.fst-italic {
   font-size: 1.15rem;
+}
+
+/* MYGTUKAI – forma, hover ir active efektai */
+.contact .php-email-form button[type=submit] {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  border: 2px solid var(--accent-color);
+  border-radius: 8px;
+  padding: 12px 36px;
+  transition: background 0.25s, color 0.25s, transform 0.15s, box-shadow 0.25s;
+}
+
+.contact .php-email-form button[type=submit]:hover {
+  background: transparent;
+  color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-color), transparent 70%);
+}
+
+.contact .php-email-form button[type=submit]:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+.hero .social-links a,
+.footer .social-links a,
+.scroll-top {
+  border-radius: 10px;
+  transition: background 0.25s, color 0.25s, transform 0.15s, box-shadow 0.25s;
+}
+
+.hero .social-links a:hover,
+.footer .social-links a:hover,
+.scroll-top:hover {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-color), transparent 65%);
+}
+
+.hero .social-links a:active,
+.footer .social-links a:active,
+.scroll-top:active {
+  transform: scale(0.92);
+  box-shadow: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* NUORODOS – spalva ir pabraukimo animacija */
+a {
+  transition: color 0.25s, background-size 0.3s;
+}
+
+a:hover {
+  color: var(--heading-color);
+}
+
+p a,
+.footer .credits a,
+.breadcrumbs a {
+  color: var(--accent-color);
+  font-weight: 500;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+}
+
+p a:hover,
+.footer .credits a:hover,
+.breadcrumbs a:hover {
+  color: var(--heading-color);
+  background-size: 100% 2px;
+}
+
+p a:active,
+.footer .credits a:active,
+.breadcrumbs a:active {
+  color: var(--accent-color);
+}
+
+.contact .info-item .social-links a:hover {
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+/* SEKCIJŲ TARPAI ir bendri kortelių nustatymai */
+.about.section,
+.skills.section,
+.resume.section,
+.portfolio.section {
+  padding: 90px 0;
+}
+
+.section-title {
+  padding-bottom: 40px;
+}
+
+:root {
+  --card-radius: 16px;
+  --card-border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --card-glow: 0 12px 32px color-mix(in srgb, var(--accent-color), transparent 80%);
+}
+
+/* APIE puslapis */
+.about .row.gy-4 {
+  --bs-gutter-x: 0;
+}
+
+@media (min-width: 992px) {
+  .about .row.gy-4 > .col-lg-4 {
+    padding-right: 2.5rem;
+  }
+}
+
+.about img.img-fluid {
+  border-radius: var(--card-radius);
+  border: var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.about .content {
+  background: var(--surface-color);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 40px 44px;
+}
+
+.about .content ul li {
+  margin-bottom: 14px;
+}
+
+/* ĮGŪDŽIAI (Apie puslapis) */
+.skills .skills-content {
+  background: var(--surface-color);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 36px 20px 16px;
+  margin: 0;
+}
+
+.skills .progress {
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.skills .progress-bar-wrap,
+.skills .progress-bar {
+  height: 8px;
+  border-radius: 999px;
+}
+
+/* PATIRTIS puslapis */
+.resume .resume-title {
+  margin-top: 40px;
+  margin-bottom: 24px;
+}
+
+.resume .col-lg-6 > .resume-title:first-child {
+  margin-top: 0;
+}
+
+.resume .resume-item {
+  background: var(--surface-color);
+  border: var(--card-border);
+  border-left: 3px solid var(--accent-color);
+  border-radius: 0 12px 12px 0;
+  box-shadow: var(--card-shadow);
+  padding: 24px 28px;
+  margin: 0 0 24px 10px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.resume .resume-item:hover {
+  transform: translateX(4px);
+  box-shadow: var(--card-shadow), var(--card-glow);
+}
+
+.resume .resume-item:last-child {
+  padding-bottom: 24px;
+}
+
+.resume .resume-item::before {
+  left: -10px;
+  top: 26px;
+}
+
+.resume .resume-item h5 {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-color), transparent 88%);
+  margin-bottom: 12px;
+}
+
+.resume .resume-item ul li {
+  padding-bottom: 6px;
+}
+
+/* PORTFOLIO puslapis */
+.portfolio .portfolio-filters {
+  margin-bottom: 40px;
+}
+
+.portfolio .portfolio-filters li {
+  font-size: 15px;
+  padding: 8px 20px;
+  margin: 0 4px 10px;
+  border: var(--card-border);
+  border-radius: 999px;
+}
+
+.portfolio .portfolio-filters li:first-child { margin-left: 4px; }
+.portfolio .portfolio-filters li:last-child { margin-right: 4px; }
+
+.portfolio .portfolio-filters li:hover {
+  border-color: var(--accent-color);
+}
+
+.portfolio .portfolio-filters li.filter-active {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--contrast-color);
+}
+
+.portfolio .isotope-container {
+  --bs-gutter-x: 2rem;
+}
+
+.portfolio .portfolio-content {
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+.portfolio .portfolio-content:hover {
+  border-color: var(--accent-color);
+  box-shadow: var(--card-shadow), var(--card-glow);
+}
+
+.portfolio .portfolio-content .portfolio-info {
+  padding: 20px;
+}
+
+.portfolio .portfolio-content .portfolio-info h4 {
+  border-radius: 6px;
+  color: var(--contrast-color);
+  font-weight: 600;
+}
+
+/* PASLAUGOS puslapis */
+.services .service-item {
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 60px 28px;
+}
+
+/* TELEFONAS – mažesni tarpai */
+@media (max-width: 768px) {
+  .about.section,
+  .skills.section,
+  .resume.section,
+  .portfolio.section {
+    padding: 60px 0;
+  }
+
+  .about .content {
+    padding: 28px 24px;
+  }
+
+  .resume .resume-item {
+    padding: 20px;
+  }
+}
+
+/* NAVIGACIJOS JUOSTA – meniu „kapsulėje“ */
+@media (min-width: 1200px) {
+  .navmenu > ul {
+    background: color-mix(in srgb, var(--surface-color), transparent 30%);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+    border-radius: 999px;
+    padding: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .navmenu > ul > li,
+  .navmenu > ul > li:last-child {
+    padding: 0;
+  }
+
+  .navmenu > ul > li > a,
+  .navmenu > ul > li > a:focus {
+    padding: 8px 18px;
+    border-radius: 999px;
+  }
+
+  .navmenu > ul > li > a:before {
+    display: none;
+  }
+
+  .navmenu li:hover > a {
+    color: var(--heading-color);
+    background: color-mix(in srgb, var(--default-color), transparent 90%);
+  }
+
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--contrast-color);
+    background: var(--accent-color);
+    font-weight: 500;
+  }
+}
+
+/* KONTAKTŲ FORMA – apvalūs laukeliai su švytėjimu */
+.contact .php-email-form input[type=text],
+.contact .php-email-form input[type=email],
+.contact .php-email-form textarea {
+  background-color: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 15px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.contact .php-email-form input[type=text]:focus,
+.contact .php-email-form input[type=email]:focus,
+.contact .php-email-form textarea:focus {
+  background-color: var(--surface-color);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color), transparent 82%);
+}
+
+/* KONTRASTAS – ryškesnis tekstas ten, kur buvo per blyškus */
+.contact .php-email-form input[type=text]::placeholder,
+.contact .php-email-form input[type=email]::placeholder,
+.contact .php-email-form textarea::placeholder {
+  color: color-mix(in srgb, var(--default-color), transparent 45%);
+}
+
+.portfolio .portfolio-content .portfolio-info {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.portfolio .portfolio-content .portfolio-info p {
+  color: #ffffff;
 }
