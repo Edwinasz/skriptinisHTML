@@ -376,10 +376,10 @@ p a:active,
 /* NAVIGACIJOS JUOSTA – meniu „kapsulėje“ */
 @media (min-width: 1200px) {
   .navmenu > ul {
-    background: color-mix(in srgb, var(--surface-color), transparent 30%);
-    border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
-    border-radius: 999px;
-    padding: 6px;
+    background: color-mix(in srgb, var(--surface-color), transparent 20%);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    border-radius: 32px;
+    padding: 8px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   }
 
@@ -572,4 +572,234 @@ p a:active,
 
 .tech-table tbody td {
   border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
+}
+
+/* ŠOKTELĖJIMAS – vardas ir šūkis nusileidžia ir švelniai atšoka */
+@keyframes soktelejimas {
+  0%, 43%, 70%, 87% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+  }
+  26%, 59%, 80% {
+    animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+  }
+
+  0%   { transform: translateY(-60px); opacity: 0; color: var(--accent-color); }
+  20%  { opacity: 1; }
+  26%  { transform: translateY(0); scale: 1.02 0.92; }
+  43%  { transform: translateY(-24px); scale: 1 1; }
+  59%  { transform: translateY(0); scale: 1.01 0.96; color: var(--accent-color); }
+  70%  { transform: translateY(-10px); scale: 1 1; }
+  80%  { transform: translateY(0); }
+  87%  { transform: translateY(-3px); }
+  100% { transform: translateY(0); scale: 1 1; }
+}
+
+.hero h2,
+#sokinet {
+  transform-origin: left bottom; /* suspaudžiant tekstas neišlenda už kairio krašto */
+  animation: soktelejimas 1.8s both;
+}
+
+/* APSISUKIMAS – aktyvus meniu punktas apsiverčia (tekstas niekada nerodomas veidrodiškai) */
+@keyframes apsisukimas {
+  0%    { rotate: y 0deg; animation-timing-function: ease-in; }
+  50%   { rotate: y 90deg; }
+  50.1% { rotate: y -90deg; animation-timing-function: ease-out; }
+  75%   { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color), transparent 70%); }
+  100%  { rotate: y 0deg; }
+}
+
+.navmenu a.active {
+  animation: apsisukimas 0.9s 0.4s;
+}
+
+/* Kol puslapį dengia įkėlimo ekranas, šios animacijos laukia, kad lankytojas jas pamatytų */
+body:has(#preloader) .hero h2,
+body:has(#preloader) #sokinet,
+body:has(#preloader) .navmenu a.active {
+  animation-play-state: paused;
+}
+
+/* KROVIMO INDIKATORIUS – telpa skilties viršutiniame tarpe, todėl nestumia turinio */
+.services.section {
+  position: relative;
+}
+
+.krovimo-indikatorius {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  pointer-events: none;
+}
+
+.krovimo-indikatorius::before,
+.krovimo-indikatorius::after {
+  content: "";
+  position: absolute;
+}
+
+/* Žiedas: kūginis gradientas, kurio vidurį iškerpa kaukė */
+.krovimo-indikatorius::before {
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(transparent 10%, var(--accent-color));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: indikatorius-sukasi 1.2s linear infinite;
+}
+
+/* Rombas centre */
+.krovimo-indikatorius::after {
+  inset: 14px;
+  border-radius: 2px;
+  background: var(--accent-color);
+  transform: rotate(45deg);
+  animation: indikatorius-pulsuoja 1.2s ease-in-out infinite;
+}
+
+@keyframes indikatorius-sukasi {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes indikatorius-pulsuoja {
+  0%, 100% { transform: rotate(45deg) scale(0.6); opacity: 0.5; }
+  50%      { transform: rotate(45deg) scale(1); opacity: 1; }
+}
+
+/* PUSLAPIO ANTRAŠTĖ – linija apačioje (::after) ir besisukantis rombas (::before) */
+/* apatinis tarpas sumažintas 28px, kad antraštės blokas liktų to paties aukščio */
+.page-title .heading {
+  padding-bottom: 52px;
+}
+
+.page-title .heading h1 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 28px;
+}
+
+.page-title .heading h1::before,
+.page-title .heading h1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+}
+
+.page-title .heading h1::before {
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 3px;
+  background: var(--accent-color);
+  transform: rotate(45deg);
+  animation: antrastes-rombas 4s ease-in-out infinite;
+}
+
+.page-title .heading h1::after {
+  bottom: 6px;
+  width: 140px;
+  height: 2px;
+  margin-left: -70px;
+  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+  animation: antrastes-linija 4s ease-in-out infinite;
+}
+
+/* SKILTIES ANTRAŠTĖ – pulsuojantis rombas (::before) ir ištįstanti linija (::after) */
+.section-title h2::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 12px;
+  vertical-align: middle;
+  background: var(--accent-color);
+  transform: rotate(45deg);
+  animation: antrastes-pulsas 4s ease-in-out infinite;
+}
+
+/* content ir spalva jau nustatyti main.css faile */
+.section-title h2::after {
+  height: 2px;
+  vertical-align: middle;
+  transform-origin: left;
+  animation: antrastes-istisimas 4s ease-in-out infinite;
+}
+
+@keyframes antrastes-rombas {
+  0%   { transform: rotate(45deg); }
+  50%  { transform: rotate(225deg); box-shadow: 0 0 10px color-mix(in srgb, var(--accent-color), transparent 40%); }
+  100% { transform: rotate(405deg); }
+}
+
+@keyframes antrastes-linija {
+  0%, 100% { transform: scaleX(0.4); opacity: 0.5; }
+  50%      { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes antrastes-pulsas {
+  0%, 100% { transform: rotate(45deg) scale(0.75); opacity: 0.6; }
+  50%      { transform: rotate(45deg) scale(1.1); opacity: 1; }
+}
+
+@keyframes antrastes-istisimas {
+  0%, 100% { transform: scaleX(0.5); }
+  50%      { transform: scaleX(1); }
+}
+
+/* PASLAUGŲ FONAS – lėtai judantis juodai žalias gradientas */
+.services.section {
+  background-image: linear-gradient(
+    135deg,
+    var(--background-color) 0%,
+    color-mix(in srgb, var(--accent-color), var(--background-color) 75%) 25%,
+    var(--background-color) 50%,
+    color-mix(in srgb, var(--accent-color), var(--background-color) 75%) 75%,
+    var(--background-color) 100%
+  );
+  background-size: 300% 300%;
+  animation: gradiento-judejimas 12s ease-in-out infinite alternate;
+}
+
+@keyframes gradiento-judejimas {
+  from { background-position: 0% 0%; }
+  to   { background-position: 100% 100%; }
+}
+
+/* BESISUKANTYS TRIKAMPIAI (Apie puslapis) */
+.trikampiai {
+  display: flex;
+  justify-content: center;
+  gap: 64px;
+  padding-top: 48px;
+}
+
+/* Trikampis daromas iš rėmelių */
+.trikampiai span {
+  width: 0;
+  height: 0;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 52px solid var(--accent-color);
+  transform-origin: 50% 66.67%; /* sukasi apie trikampio centrą */
+  animation:
+    trikampis-sukasi 4s linear infinite,
+    trikampis-scalina 2s ease-in-out infinite;
+}
+
+/* Antras trikampis sukasi į priešingą pusę */
+.trikampiai span:nth-child(2) {
+  animation-direction: reverse, normal;
+}
+
+@keyframes trikampis-sukasi {
+  to { rotate: 360deg; }
+}
+
+@keyframes trikampis-scalina{
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.5); }
 }
