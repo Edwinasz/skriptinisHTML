@@ -414,6 +414,7 @@ p a:active,
 /* KONTAKTŲ FORMA – apvalūs laukeliai su švytėjimu */
 .contact .php-email-form input[type=text],
 .contact .php-email-form input[type=email],
+.contact .php-email-form input[type=number],
 .contact .php-email-form textarea {
   background-color: var(--surface-color);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
@@ -425,6 +426,7 @@ p a:active,
 
 .contact .php-email-form input[type=text]:focus,
 .contact .php-email-form input[type=email]:focus,
+.contact .php-email-form input[type=number]:focus,
 .contact .php-email-form textarea:focus {
   background-color: var(--surface-color);
   border-color: var(--accent-color);
@@ -434,6 +436,7 @@ p a:active,
 /* KONTRASTAS – ryškesnis tekstas ten, kur buvo per blyškus */
 .contact .php-email-form input[type=text]::placeholder,
 .contact .php-email-form input[type=email]::placeholder,
+.contact .php-email-form input[type=number]::placeholder,
 .contact .php-email-form textarea::placeholder {
   color: color-mix(in srgb, var(--default-color), transparent 45%);
 }
@@ -802,4 +805,148 @@ body:has(#preloader) .navmenu a.active {
 @keyframes trikampis-scalina{
   0%, 100% { transform: scale(1); }
   50%      { transform: scale(1.5); }
+}
+
+/* ĮVERTINIMO GRUPĖ – skaičiaus laukeliai (1–10) */
+.contact .php-email-form .rating-group {
+  /* lygiuojama su kitais laukeliais (atimamas Bootstrap tarpas) */
+  width: calc(100% - var(--bs-gutter-x));
+  margin-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-right: calc(var(--bs-gutter-x) * 0.5);
+  margin-top: var(--bs-gutter-y);
+  background-color: var(--surface-color);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.contact .php-email-form .rating-title {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: color-mix(in srgb, var(--default-color), transparent 45%);
+}
+
+.contact .php-email-form .rating-group .rating-input {
+  max-width: 160px;
+  color: #ffffff;
+}
+
+.contact .php-email-form .rating-group .rating-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* FORMOS REZULTATAS – pateikti duomenys po forma */
+.contact .form-result {
+  margin: 0 30px; /* lygiuojama su formos laukeliais */
+  padding: 24px 28px;
+  background-color: var(--surface-color);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 12px;
+}
+
+.contact .form-result h4 {
+  margin-bottom: 16px;
+  font-size: 20px;
+  color: var(--heading-color);
+}
+
+.contact .form-result dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 20px;
+  margin: 0;
+}
+
+.contact .form-result dt {
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.contact .form-result dd {
+  margin: 0;
+  color: var(--default-color);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 575px) {
+  .contact .form-result {
+    margin: 0 20px;
+  }
+}
+
+.contact .form-result .form-result-average {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  font-family: var(--heading-font);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+/* NEAKTYVUS „SIŲSTI“ MYGTUKAS */
+.contact .php-email-form button[type=submit]:disabled,
+.contact .php-email-form button[type=submit]:disabled:hover {
+  background: transparent;
+  color: color-mix(in srgb, var(--default-color), transparent 55%);
+  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* VALIDACIJA – raudonas rėmelis ir klaidos tekstas po lauku */
+.contact .php-email-form .form-control.is-invalid,
+.contact .php-email-form .form-control.is-invalid:focus {
+  border-color: #df1529;
+  box-shadow: 0 0 0 4px rgba(223, 21, 41, 0.15);
+}
+
+.contact .php-email-form .rating-group:has(.is-invalid) {
+  border-color: rgba(223, 21, 41, 0.45);
+}
+
+.contact .php-email-form .field-error {
+  margin-top: 6px;
+  padding-left: 6px;
+  font-size: 13px;
+  color: #df1529;
+}
+
+.contact .php-email-form .field-error:empty {
+  display: none;
+}
+
+/* MYGTUKAI „SIŲSTI“ IR „IŠVALYTI“ */
+.contact .php-email-form .form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.contact .php-email-form .btn-clear {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--default-color);
+  background: transparent;
+  border: 2px solid color-mix(in srgb, var(--default-color), transparent 70%);
+  border-radius: 8px;
+  padding: 12px 36px;
+  transition: color 0.25s, border-color 0.25s, transform 0.15s;
+}
+
+.contact .php-email-form .btn-clear:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.contact .php-email-form .btn-clear:active {
+  transform: translateY(0) scale(0.97);
 }
